@@ -1,0 +1,41 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const nodes=new Map();let payments=[];
+function node(s){if(!nodes.has(s))nodes.set(s,{value:'',textContent:'',innerHTML:'',disabled:false,querySelectorAll(){return []}});return nodes.get(s)}
+const c={window:{CONTRACTS:[],addEventListener(){}},document:{addEventListener(){},querySelector:node,querySelectorAll:s=>s==='.payrow'?payments:[]},localStorage:{getItem(){return null},setItem(){}},structuredClone,console,TextEncoder,Blob,Date,Intl,setTimeout(){},clearTimeout(){}};
+vm.createContext(c);const run=s=>vm.runInContext(s,c);
+run(fs.readFileSync('dist/app.js','utf8').replace(/render\(\);\s*persist\(\);\s*$/,''));
+run("render=()=>{};closeModal=()=>{};toast=()=>{};bindPayments=()=>{};confirmAction=(title,message,label,accept)=>accept();modal=(title,body,foot,bind)=>{window.body=body;bind()}");
+const income=()=>run("orderNetIncome(order('o6'))");
+assert.equal(income(),-10500,'the acquisition payout is part of the order result before sale');
+assert.match(run("orderIncomeMarkup(order('o6'))"),/class="num negative">-10[\s\u00a0]500/);
+run("addTx('Продажа','sell',15900,[{method:'cash',amount:15900}],'o6',{profit:5400})");
+assert.equal(income(),5400,'sale receipt and purchase payout are counted once each');
+assert.match(run("orderIncomeMarkup(order('o6'))"),/class="num positive">5[\s\u00a0]400/);
+function cash(sign,amount,orderId='o6'){
+  payments=[{querySelector(s){return {value:s==='.pm'?'cash':String(amount)}}}];
+  run(`cashOperation(${sign})`);
+  node('[name=cashKind]').value=sign>0?'income':'cost';
+  node('[name=cashReason]').value=sign>0?'Дополнительный доход':'Доставка';
+  node('[name=cashOrder]').value=orderId||'';
+  node('[name=cashOrderSearch]').value=orderId?'#'+run(`order('${orderId}').no`):'';
+  node('#confirmCash').onclick();
+  assert.equal(node('#cashError').textContent,'');
+}
+cash(1,1500);assert.equal(income(),6900,'a linked receipt created from Cash updates the order result');
+cash(-1,8000);assert.equal(income(),-1100,'a linked expense can make the order result negative');
+assert.match(run("orderIncomeMarkup(order('o6'))"),/class="num negative">-1[\s\u00a0]100/);
+assert.match(run("orderIncomeMarkup(order('o6'))"),/включая операции из кассы/);
+const expense=run('S.tx[0].id');
+cash(1,50000,null);cash(-1,100,'o0');assert.equal(income(),-1100,'unlinked entries and other orders do not affect this card');
+run("addTx('Отменённый доход','income',9999,[],'o6',{cancelled:true});ui.branch='b1'");
+assert.equal(income(),-1100,'all branches and dates of this order are included, cancelled entries are excluded');
+run(`deleteTx('${expense}')`);assert.equal(income(),6900,'deleting the expense recalculates the result');
+run("addTx('Расход','cost',-6900,[],'o6')");assert.equal(income(),0);
+run("addTx('Возврат продажи','refund',-15900,[],'o6',{profit:-5400})");assert.equal(income(),-15900,'refund uses its actual signed amount');
+run("S.tx=[];addTx('Заём','loan',-5000,[],'o1',{profit:0});addTx('Погашение с начислениями','returnOwner',6000,[],'o1',{principal:5000,profit:1000})");
+assert.equal(run("orderNetIncome(order('o1'))"),1000);
+run("S.tx=[];addTx('Продажа реализации','sell',2000,[],'o2',{profit:300});addTx('Выплата владельцу','ownerPay',-1700,[],'o2');addTx('Расход','cost',-100,[],'o2')");
+assert.equal(run("orderNetIncome(order('o2'))"),200);
+run("S.tx=[{order:'o2',amount:'100,10'},{order:'o2',amount:'-99,90'}]");assert.equal(run("orderNetIncome(order('o2'))"),0.2);
+assert.equal(run('orderNetIncome(null)'),0);
+console.log('PASS: all signed order movements, linked Cash income/expense, negative/positive markup, refunds, deletion, cancellation, principal/owner payouts and decimals.');

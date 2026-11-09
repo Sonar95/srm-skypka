@@ -1,0 +1,20 @@
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const app=fs.readFileSync('dist/app.js','utf8');
+const css=fs.readFileSync('dist/style.css','utf8');
+
+assert.match(app,/const settingNames=\{branches:'Филиалы',employees:'Сотрудники и права',tags:'Пометки и цвета',categories:'Категории товаров',tariffs:'Тарифы комиссии'/);
+assert.doesNotMatch(app,/settingNames=\{[^\n]*fields:'Редактор форм'/);
+assert.match(app,/settingNames\[ui\.setting\]\?ui\.setting:'branches'/);
+assert.match(app,/sortable=\['tags','categories','tariffs','branches','storage','accounts'\]/);
+assert.match(app,/\{tags:'меток',categories:'категорий',tariffs:'тарифов',branches:'филиалов',storage:'мест хранения',accounts:'расчётных счетов'\}/);
+assert.match(app,/function workingStaffMarkup\(\)/);
+assert.match(app,/workingEmployeesForBranch\(ui\.branch\)/);
+assert.match(app,/\$\{workingStaffMarkup\(\)\}/);
+assert.match(app,/if\(!Array\.isArray\(S\.salaryRuns\)\)S\.salaryRuns=\[\]/);
+assert.match(app,/const salaryTypes=\{base:'Оклад'/);
+assert.match(app,/function salaryModal\(\)/);
+assert.match(css,/\.shift-summary/);
+assert.match(css,/\.schedule-grid\s*\{\s*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(360px,\s*1fr\)/);
+assert.match(css,/\.schedule-day\s+span\s*\{\s*font-size:\s*11px;\s*white-space:\s*nowrap;?\s*\}/);
+console.log('PASS: settings cleanup, tariff sorting, salary fallback, readable schedules, and shift summary are present.');

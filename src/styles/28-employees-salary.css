@@ -1,0 +1,228 @@
+/* Employee directory and salary screens use compact Tabler-inspired cards. */
+.employee-summary-grid,
+.salary-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.employee-summary-card,
+.salary-summary-card {
+  padding: 14px 16px;
+}
+.employee-summary-card small,
+.employee-summary-card span,
+.salary-summary-card small,
+.salary-summary-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+.employee-summary-card strong,
+.salary-summary-card strong {
+  display: block;
+  margin: 7px 0 4px;
+  color: var(--ink);
+  font-size: 22px;
+}
+.employee-directory-card,
+.salary-schemes-card,
+.salary-runs-card {
+  padding: 18px;
+}
+.employee-directory-list {
+  display: grid;
+}
+.employee-directory-row,
+.salary-employee-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.employee-directory-row:first-child,
+.salary-employee-row:first-child {
+  border-top: 0;
+}
+.employee-directory-avatar {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+}
+.employee-directory-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.employee-directory-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.employee-directory-title h3,
+.salary-employee-row h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+.employee-directory-main > small,
+.salary-employee-row .grow > small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.employee-directory-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.employee-directory-metrics strong {
+  color: var(--ink);
+}
+.employee-directory-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.salary-employee-row .avatar {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+}
+.salary-scale-summary {
+  color: var(--blue) !important;
+}
+.salary-employee-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 130px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.salary-employee-metrics strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+.salary-employee-metric-label {
+  color: var(--muted);
+  font-size: 9px;
+}
+.salary-component-editor,
+.progressive-scale-editor {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfdff;
+}
+.progressive-scale-editor {
+  margin-top: 14px;
+}
+.progressive-tier-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.progressive-tier-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) 30px;
+  align-items: end;
+  gap: 8px;
+}
+.progressive-tier-index {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 30px;
+  border-radius: 7px;
+  background: #eaf0ff;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 700;
+}
+.progressive-tier-row .iconbtn {
+  margin-bottom: 1px;
+}
+.salary-progressive-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid #c8d9ff;
+  border-radius: 10px;
+  background: #f3f7ff;
+  color: var(--muted);
+  font-size: 10px;
+}
+.salary-progressive-preview strong {
+  color: var(--blue);
+}
+.salary-progressive-preview span {
+  display: inline-block;
+}
+@media (max-width: 1000px) {
+  .employee-summary-grid,
+  .salary-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .salary-employee-metrics {
+    min-width: 110px;
+  }
+}
+@media (max-width: 700px) {
+  .employee-directory-row,
+  .salary-employee-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .employee-directory-actions {
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 50px;
+  }
+  .salary-employee-metrics {
+    align-items: flex-start;
+    margin-left: 46px;
+  }
+}
+@media (max-width: 560px) {
+  .employee-summary-grid,
+  .salary-summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .employee-directory-card,
+  .salary-schemes-card,
+  .salary-runs-card {
+    padding: 14px;
+  }
+  .progressive-tier-row {
+    grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .employee-directory-row,
+  .salary-employee-row {
+    transition: none;
+  }
+}
+@media print {
+  .employee-summary-grid,
+  .salary-summary-grid,
+  .employee-directory-card,
+  .salary-schemes-card,
+  .salary-runs-card {
+    break-inside: avoid;
+  }
+  .employee-directory-actions,
+  .settings-nav {
+    display: none;
+  }
+}

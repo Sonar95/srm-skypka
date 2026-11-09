@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const context={window:{CONTRACTS:[],addEventListener(){}},document:{addEventListener(){},querySelector(){return null},querySelectorAll(){return []}},localStorage:{getItem(){return null},setItem(){}},structuredClone,console,TextEncoder,Blob,Date,Intl,setTimeout(){},clearTimeout(){}};
+vm.createContext(context);
+vm.runInContext(fs.readFileSync('dist/app.js','utf8').replace(/render\(\);\s*persist\(\);\s*$/,''),context);
+const run=code=>vm.runInContext(code,context);
+run(`toast=message=>window.message=message;render=()=>{};confirmAction=(title,message,label,accept)=>accept()`);
+run(`ui.employee='admin';const item=order('o0').items[0];item.state='sold';item.sale=5000;item.saleDate=now();item.saleMargin=2000;order('o0').status='closed';order('o0').closedAt=now();S.tx.unshift({id:'tx-sale-delete',date:now(),branch:'b0',actor:'Александр',employee:'admin',order:'o0',label:'Продажа товара',kind:'sell',amount:5000,parts:[{method:'cash',amount:5000}],itemIds:[item.id],profit:2000});`);
+run(`deleteTx('tx-sale-delete')`);
+assert.equal(run(`order('o0').items[0].state`),'available');
+assert.equal(run(`order('o0').items[0].sale`),0);
+assert.equal(run(`order('o0').status`),'active');
+assert.equal(run(`S.tx.some(t=>t.id==='tx-sale-delete')`),false);
+console.log('PASS: deleting sale transaction restores the item to sale and reopens the order.');

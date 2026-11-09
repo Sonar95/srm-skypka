@@ -1,0 +1,9 @@
+/* Keep the glass highlight on the full order row. */
+.resizable-table tbody tr.clickable:hover,
+.resizable-table tbody tr.clickable:focus-within {
+  background: linear-gradient(90deg, rgb(214 229 255 / 98%), rgb(255 255 255 / 94%)) !important;
+}
+.resizable-table tbody tr.clickable:hover td,
+.resizable-table tbody tr.clickable:focus-within td {
+  background: transparent !important;
+}

@@ -1,0 +1,18 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const c={window:{CONTRACTS:[],addEventListener(){}},document:{addEventListener(){},querySelector(){return null}},localStorage:{getItem(){return null},setItem(){}},structuredClone,console,TextEncoder,Blob,Date,Intl,setTimeout(){},clearTimeout(){}};
+vm.createContext(c);
+vm.runInContext(fs.readFileSync('dist/app.js','utf8').replace(/render\(\);\s*persist\(\);\s*$/,''),c);
+const run=code=>vm.runInContext(code,c);
+const initial=run('dataOrders().map(o=>o.no)');
+run("ui.columnSort={key:'no',dir:'asc'}");
+const ascending=run('dataOrders().map(o=>o.no)');
+assert.equal(JSON.stringify(ascending),JSON.stringify([...ascending].sort((a,b)=>a-b)));
+run("ui.columnFilters={type:'pledge'};ui.columnSort={key:'amount',dir:'desc'}");
+assert.equal(JSON.stringify(run('dataOrders().map(o=>o.type)')),JSON.stringify(['pledge','pledge','pledge']));
+assert.equal(run('dataOrders()[0].items[0].cost'),28000);
+assert.ok(run("orderColumnMenu('type','Операция')").includes('Сортировка'));
+assert.ok(!run("orderColumnMenu('type','Операция')").includes('Все значения'));
+assert.ok(!run("orderColumnMenu('type','Операция')").includes('data-col-filter-select'));
+run("ui.columnFilters={};ui.columnSort={key:'date',dir:'desc'}");
+assert.equal(JSON.stringify(run('dataOrders().map(o=>o.no)')),JSON.stringify(initial),'reset restores the default result set');
+console.log('PASS: per-column filter values, numeric sorting, menu markup, and reset.');

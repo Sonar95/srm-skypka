@@ -1,0 +1,19 @@
+{
+  "name": "skupka-crm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Статический макет CRM для скупки и комиссионной продажи",
+  "scripts": {
+    "test": "node --test tests/*.cjs",
+    "build:css": "node scripts/build-css.mjs",
+    "lint:css": "stylelint \"src/styles/**/*.css\"",
+    "lint:css:fix": "stylelint \"src/styles/**/*.css\" --fix",
+    "format:css": "prettier --write \"src/styles/**/*.css\"",
+    "check": "npm run build:css && node --check dist/app.js && npm run lint:css && npm test"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "stylelint": "^18.0.0",
+    "stylelint-config-standard": "^41.0.0"
+  }
+}

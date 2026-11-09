@@ -1,0 +1,89 @@
+/* Wide financial tables stay inside a real horizontal scroll area on small screens. */
+.tablebox.table-scroll {
+  overflow: auto hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.tablebox.table-scroll table {
+  min-width: 950px;
+}
+.resizable-table {
+  table-layout: fixed;
+  min-width: 0;
+}
+.resizable-table th,
+.resizable-table td {
+  padding-inline: 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.resizable-table th {
+  position: relative;
+  overflow: visible;
+}
+.resizable-table td :is(.num, .tag, .order-status, .link) {
+  max-width: 100%;
+  white-space: normal;
+}
+.resizable-table .device {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.resizable-table .deviceicon {
+  flex: 0 0 35px;
+}
+.resizable-table .device > div:last-child {
+  min-width: 0;
+  flex: 1 1 75px;
+}
+.resizable-table tbody tr.clickable {
+  transition: background 160ms ease, box-shadow 160ms ease;
+}
+.resizable-table tbody tr.clickable:hover,
+.resizable-table tbody tr.clickable:focus-within {
+  background: linear-gradient(90deg, rgb(214 229 255 / 98%), rgb(255 255 255 / 94%)) !important;
+  box-shadow: 0 10px 24px rgb(49 104 237 / 12%);
+}
+.resizable-table tbody tr.clickable:hover td,
+.resizable-table tbody tr.clickable:focus-within td {
+  background: transparent !important;
+  border-bottom-color: #a9c4ed;
+}
+.resizable-table tbody tr.clickable:hover td:first-child,
+.resizable-table tbody tr.clickable:focus-within td:first-child {
+  box-shadow: inset 4px 0 var(--blue), inset 0 1px rgb(255 255 255 / 92%), inset 0 -1px rgb(169 196 237 / 72%);
+}
+.resizable-table tbody tr.clickable:hover .order-number,
+.resizable-table tbody tr.clickable:focus-within .order-number {
+  color: #174dc4;
+}
+.column-resizer {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: -4px;
+  width: 9px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+.column-resizer::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 4px;
+  width: 1px;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+.column-resizer:hover::after,
+.column-resizer:active::after {
+  background: var(--blue);
+}
+.resizable-tablebox {
+  overflow: hidden;
+}
+.resizable-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

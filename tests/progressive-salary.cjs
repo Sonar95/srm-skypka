@@ -1,0 +1,17 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const root={innerHTML:'',childNodes:[],querySelectorAll(){return []},replaceChildren(){}};
+const context={window:{CONTRACTS:[],addEventListener(){}},document:{addEventListener(){},querySelector(s){return s==='#overlay'?root:null},querySelectorAll(){return []}},localStorage:{getItem(){return null},setItem(){}},structuredClone,console,TextEncoder,Blob,Date,Intl,setTimeout(){},clearTimeout(){},confirm(){return true}};
+vm.createContext(context);
+vm.runInContext(fs.readFileSync('dist/app.js','utf8').replace(/render\(\);\s*persist\(\);\s*$/,''),context);
+const run=source=>vm.runInContext(source,context);
+const scale={enabled:true,basis:'orders',tiers:[{threshold:0,rate:5},{threshold:20,rate:7},{threshold:30,rate:10},{threshold:40,rate:12}]};
+assert.equal(run(`progressiveScaleRate(${JSON.stringify(scale)},19)`),5);
+assert.equal(run(`progressiveScaleRate(${JSON.stringify(scale)},20)`),7);
+assert.equal(run(`progressiveScaleRate(${JSON.stringify(scale)},30)`),10);
+assert.equal(run(`progressiveScaleRate(${JSON.stringify(scale)},40)`),12);
+run("S.employees[1].progressiveScale={enabled:true,basis:'profit',period:'salary',mode:'period',tiers:[{threshold:0,rate:5},{threshold:100,rate:10}]};S.tx.push({id:'p1',date:'2026-10-31T12:00:00',branch:'b0',kind:'sell',label:'Продажа',amount:1000,profit:300,order:'o0',employee:'e0',parts:[{method:'cash',amount:1000}],itemIds:['i1']});S.tx.push({id:'p2',date:'2026-10-31T13:00:00',branch:'b0',kind:'cost',label:'Расход',amount:-100,profit:-100,order:'o0',employee:'e0',parts:[{method:'cash',amount:-100}]});");
+const result=run("calculateSalaryResult('e0','2026-10-01','2026-10-31','b0')");
+assert.ok(result.lines.some(line=>line.type==='progressive'));
+assert.match(run("employeesPage()"),/Сотрудники/);
+assert.match(run("salaryPage()"),/Прогрессивная шкала/);
+console.log('PASS: progressive salary thresholds, clean profit base, employee directory, and salary page.');

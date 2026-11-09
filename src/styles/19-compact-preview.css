@@ -1,0 +1,40 @@
+/* Compact order preview: show one photo with the total count. */
+.order-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.photos-collapsed {
+  position: relative;
+  width: 65px;
+  height: 65px;
+  margin-top: 10px;
+  display: block;
+}
+.photos-collapsed img {
+  width: 65px;
+  height: 65px;
+  display: block;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.photos-count {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: #182438cc;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  backdrop-filter: blur(6px);
+}
+.column-status-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}

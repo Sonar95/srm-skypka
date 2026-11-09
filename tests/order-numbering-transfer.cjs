@@ -1,0 +1,67 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const source=fs.readFileSync('dist/app.js','utf8').replace(/render\(\);\s*persist\(\);\s*$/,'');
+function app(saved){
+  const nodes=new Map(),store=new Map(saved?[['skupka-demo-v1',JSON.stringify(saved)]]:[]);
+  const node=s=>{if(!nodes.has(s))nodes.set(s,{value:'',textContent:'',innerHTML:'',disabled:false,reportValidity(){return true}});return nodes.get(s)};
+  const c={window:{CONTRACTS:[],addEventListener(){}},document:{addEventListener(){},querySelector:node,querySelectorAll(){return []}},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},structuredClone,console,TextEncoder,Blob,Date,Intl,setTimeout(){},clearTimeout(){}};
+  vm.createContext(c);const run=s=>vm.runInContext(s,c);run(source);
+  run('render=()=>{};renderOrderForm=()=>{};closeModal=()=>{};openOrder=()=>{};toast=()=>{}');
+  return {run,node,c,store,snapshot:()=>JSON.parse(run('JSON.stringify(S)'))};
+}
+const fresh=app();
+assert.deepEqual(JSON.parse(fresh.run('JSON.stringify(S.orders.map(o=>o.no).sort((a,b)=>a-b))')),Array.from({length:12},(_,i)=>i+1));
+fresh.run("S.orders=[];S.deletedOrders=[];S.tx=[];S.orderNumberSequence=0;newOrder('consign')");
+assert.equal(fresh.run('draft.no'),1);
+fresh.run("newOrder('consign')");assert.equal(fresh.run('draft.no'),1,'abandoned forms do not consume order numbers');
+fresh.run("draft.clientData.name='Тест';draft.clientData.phone='70000000000';draft.employee='admin';commitOrder(draft,true)");
+assert.equal(fresh.run('S.orders[0].no'),1);
+fresh.run("const edited=structuredClone(S.orders[0]);edited.clientData=structuredClone(client(edited.client));edited.no=99;commitOrder(edited,true)");
+assert.equal(fresh.run('S.orders[0].no'),1,'editing preserves the committed order number');
+fresh.run("S.deletedOrders.push(S.orders.pop());persist();S.deletedOrders=[];persist();newOrder('consign')");
+assert.equal(fresh.run('draft.no'),2,'a removed order number is never reused');
+assert.equal(app(fresh.snapshot()).run('nextOrderNumber()'),2,'sequence survives reopening');
+
+const legacy=fresh.snapshot();delete legacy.orderNumberingVersion;delete legacy.orderNumberSequence;
+legacy.orders=[{id:'a',no:1052,branch:'b0',items:[],docs:[{html:'Договор №1052'}]},{id:'b',no:1037,branch:'b1',items:[]}];
+legacy.deletedOrders=[{id:'c',no:1049,branch:'b0',items:[]}];
+legacy.tx=[{id:'payment',order:'a',branch:'b0',amount:1500,parts:[{method:'cash',amount:1500}]}];
+legacy.transfers=[{id:'history',order:'c',targetOrder:'a',from:'b0',to:'b1'}];
+const migrated=app(legacy);
+assert.equal(migrated.run("order('b').no"),1);assert.equal(migrated.run("order('c').no"),2);assert.equal(migrated.run("order('a').no"),3);
+assert.equal(migrated.run("order('a').legacyNo"),1052);
+assert.equal(migrated.run('S.tx[0].order'),'a');assert.equal(migrated.run('S.tx[0].amount'),1500);
+assert.equal(migrated.run('S.transfers[0].targetOrder'),'a');
+assert.equal(migrated.run("order('a').docs[0].html"),'Договор №1052','saved document snapshots remain intact');
+const once=migrated.run('JSON.stringify(S)');migrated.run('ensureOrderNumbering()');assert.equal(migrated.run('JSON.stringify(S)'),once,'migration is idempotent');
+assert.equal(app(migrated.snapshot()).run("order('a').no"),3);
+
+const a=app(),cash=a.run('JSON.stringify(S.tx)');
+a.run(`const original=order('o0');original.docs=[{html:'Исходный документ'}];original.items.push({...structuredClone(original.items[0]),id:'second-item',name:'Второй товар'});
+const unrelated={...structuredClone(original),id:'same-client-target',no:reserveOrderNumber(),branch:'b1',items:[]};S.orders.push(unrelated);
+const move1={id:'move1',kind:'items',from:'b0',to:'b1',order:original.id,items:[original.items[0].id]};
+const target1=ensureTransferTarget(move1);const firstNo=target1.no;`);
+assert.notEqual(a.run('target1.id'),'same-client-target','an existing order for the same client must not be reused');
+assert.notEqual(a.run('target1.no'),a.run('original.no'));
+assert.equal(a.run('target1.no'),a.run('unrelated.no+1'));
+assert.equal(a.run('target1.sourceOrder'),'o0');assert.equal(a.run('target1.sourceTransfer'),'move1');
+assert.equal(a.run('target1.docs.length'),0,'new orders do not inherit documents bearing the source number');
+assert.equal(a.run('target1.items.length'),1);
+a.run('ensureTransferTarget(move1);receiveItemTransfer(move1);');
+assert.equal(a.run('target1.no'),a.run('firstNo'));assert.equal(a.run('target1.items.length'),1);
+assert.equal(a.run('original.items.length'),1,'partial transfer retains the source card with remaining goods');
+assert.equal(a.run('target1.items[0].state'),'available');assert.equal(a.run('order("same-client-target").items.length'),0);
+const counts=a.run('JSON.stringify([S.orders.length,S.clients.length,S.orderNumberSequence])');
+a.run('receiveItemTransfer(move1)');assert.equal(a.run('JSON.stringify([S.orders.length,S.clients.length,S.orderNumberSequence])'),counts,'retry does not create another order or client');
+a.run(`const move2={id:'move2',kind:'items',from:'b0',to:'b1',order:original.id,items:['second-item']};const target2=receiveItemTransfer(move2);`);
+assert.notEqual(a.run('target2.id'),a.run('target1.id'),'each separate transfer creates a separate order');
+assert.equal(a.run('target2.no'),a.run('target1.no+1'));
+assert.equal(a.run("S.orders.some(o=>o.id==='o0')"),false);assert.ok(a.run("S.deletedOrders.some(o=>o.id==='o0')"));
+assert.equal(a.run('JSON.stringify(S.tx)'),cash,'moving goods creates no duplicate payout or receipt');
+const savedNo=a.run('target2.no');a.run('receiveItemTransfer(move2)');assert.equal(a.run('nextOrderNumber()'),savedNo+1);
+a.run(`const back={id:'back',kind:'items',from:'b1',to:'b0',order:target1.id,items:[target1.items[0].id]};const returned=receiveItemTransfer(back);`);
+assert.equal(a.run('returned.no'),savedNo+1,'moving back also creates a new number');
+assert.equal(a.run('new Set(orderNumberRecords().map(o=>o.no)).size'),a.run('orderNumberRecords().length'));
+// A form opened before another order is committed receives a fresh number on save.
+a.run(`newOrder('consign');const previewNo=draft.no;reserveOrderNumber();draft.clientData.name='Новый клиент';draft.employee='admin';const newId=draft.id;commitOrder(draft,true);`);
+assert.equal(a.run('order(newId).no'),a.run('previewNo+1'));
+console.log('PASS: numbering starts at 1, legacy data migrates once, numbers persist without reuse, each transfer creates a distinct order, partial/full/repeated/return transfers preserve cash and item links.');

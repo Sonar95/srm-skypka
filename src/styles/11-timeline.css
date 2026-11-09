@@ -1,0 +1,52 @@
+/* Keep text inside fixed panels and scroll only the order history timeline. */
+.history,
+.timeline,
+.event,
+.event p,
+.commentform,
+.commentform textarea,
+.detail-main,
+.modalbody,
+.setting-row,
+.setting-row > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.history {
+  overflow: hidden;
+}
+.timeline {
+  min-height: 0;
+  overflow: hidden auto;
+  overflow-wrap: anywhere;
+}
+.event,
+.event p,
+.notice,
+.record-fields dd,
+.attachment,
+.setting-row,
+.setting-row .link {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.commentform {
+  flex-shrink: 0;
+}
+.commentform textarea {
+  height: 65px;
+  min-height: 65px;
+  max-height: 65px;
+  resize: none;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .history {
+    overflow: visible;
+  }
+  .timeline {
+    max-height: 220px;
+    overflow: hidden auto;
+  }
+}

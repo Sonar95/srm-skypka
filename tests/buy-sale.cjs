@@ -1,0 +1,266 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+function app(){
+  const nodes=new Map(), node=s=>{if(!nodes.has(s))nodes.set(s,{value:'',innerHTML:'',textContent:'',querySelectorAll(){return []}});return nodes.get(s)};
+  let checked=[],payments=[];
+  const c={window:{CONTRACTS:[],addEventListener(){}},document:{addEventListener(){},querySelector:node,querySelectorAll(s){if(s.startsWith('[name=op_item]'))return checked;if(s==='.payrow')return payments;return []}},localStorage:{getItem(){return null},setItem(){}},structuredClone,console,TextEncoder,Blob,Date,Intl,setTimeout(){},clearTimeout(){},confirm(){return true}};
+  vm.createContext(c);const run=s=>vm.runInContext(s,c);
+  run(fs.readFileSync('dist/app.js','utf8').replace(/render\(\);\s*persist\(\);\s*$/,''));
+  run(`toast=t=>window.message=t;render=()=>{};bindPayments=()=>{};modal=(title,body,foot,bind)=>{window.modalTitle=title;window.modalBody=body;bind()}`);
+  function payment(cash,card){payments=[['cash',cash],['card',card]].map(([method,value])=>({querySelector(s){return {value:s==='.pm'?method:String(value)}}}));node('[name=tender]').value=String(cash);node('#bankAccount').value='';}
+  return {c,run,node,payment,choose(id){checked=[{value:id}]},chooseMany(ids){checked=ids.map(value=>({value}))} };
+}
+for(const alreadyPaid of [false,true]){
+  const a=app();a.run(`S.tx=S.tx.filter(t=>t.order!=='o0');S.orders[0].items[0].cost=3000;S.orders[0].items[0].price=5000;`);
+  if(alreadyPaid)a.run(`addTx('Ранее оплаченная скупка','purchase',-3000,[{method:'cash',amount:-3000}],'o0')`);
+  a.run(`openOrder('o0')`);
+  assert.ok(!a.node('#overlay').innerHTML.includes('data-op="payout"'));
+  assert.ok(a.node('#overlay').innerHTML.includes('data-op="sell"'));
+  const before=a.run('balance()'),txCount=a.run('S.tx.length');
+  a.run(`openOrder=()=>{};operation('o0','sell')`);
+  assert.equal(a.c.window.modalTitle,'Продажа товара');
+  assert.ok(a.c.window.modalBody.includes('Рекомендованная цена продажи, ₽'));
+  assert.ok(a.c.window.modalBody.includes('sale-item-grid'));
+  assert.equal(a.c.window.modalBody.includes('name=\"opAmount\"'),false);
+  a.choose(a.run(`order('o0').items[0].id`));
+  a.node('[name=opRecommended]').value='5000';a.node('[name=reason]').value='';
+  a.payment(500,3800);a.node('[name=tender]').value='100';a.node('#confirmOp').onclick();
+  assert.equal(a.node('#operationError').textContent,'');
+  assert.equal(a.run('balance()'),before+4300);
+  assert.equal(a.run('S.tx.length'),txCount+1);
+  assert.equal(a.run('S.tx[0].kind'),'sell');
+  assert.equal(a.run('S.tx[0].amount'),4300);
+  assert.equal(a.run('S.tx[0].profit'),1300);
+  assert.equal(a.run(`order('o0').items[0].sale`),4300);
+  assert.equal(a.run(`order('o0').status`),'closed');
+  assert.equal(a.run(`S.tx.filter(t=>t.order==='o0'&&t.kind==='purchase').length`),alreadyPaid?1:0);
+}
+const b=app();b.run(`S.tx=S.tx.filter(t=>t.order!=='o1');openOrder('o1')`);
+assert.ok(b.node('#overlay').innerHTML.includes('data-op="payout"'));
+b.run(`operation('o1','sell')`);assert.equal(b.c.window.message,'Сначала проведите выплату клиенту');
+b.run(`operation('o2','sell')`);assert.equal(b.c.window.modalTitle,'Продажа товара');
+const d=app();const n=d.run('S.tx.length');d.run(`operation('o0','payout')`);assert.equal(d.run('S.tx.length'),n);assert.equal(d.c.window.modalTitle,undefined);
+console.log('PASS: buy sale without payout, mixed receipt, cost/profit retained, no duplicate purchase, pledge unchanged.');
+
+
+// Bundle sale keeps one factual total on the transaction and does not allocate it to items.
+const bundle=app();
+bundle.run(`S.tx=S.tx.filter(t=>t.order!=='o0');const o=order('o0');o.items[0].cost=1000;o.items[0].price=5000;o.items.push({...blankItem(),id:'bundle-item',name:'Вторая позиция',category:'Телефоны',cost:1500,price:2000,branch:'b0',storage:'Склад',state:'available'});openOrder('o0')`);
+bundle.run(`operation('o0','sell')`);
+const bundleIds=bundle.run(`order('o0').items.map(i=>i.id)`);
+bundle.chooseMany(bundleIds);
+bundle.node('[name=reason]').value='Оптовая продажа';
+bundle.payment(3000,4000);
+bundle.node('#confirmOp').onclick();
+assert.equal(bundle.node('#operationError').textContent,'');
+assert.equal(bundle.run(`S.tx[0].kind`),'sell');
+assert.equal(bundle.run(`S.tx[0].amount`),7000);
+assert.equal(bundle.run(`S.tx[0].saleMode`),'bundle');
+assert.equal(bundle.run(`S.tx[0].saleTotal`),7000);
+assert.equal(bundle.run(`order('o0').items.every(i=>!i.sale)`),true);
+assert.equal(bundle.run(`order('o0').items.every(i=>i.state==='sold')`),true);
+assert.equal(bundle.run(`moneyInputValue('8 000')`),'8000');
+assert.equal(bundle.run(`moneyInputValue('2 003,32')`),'2003.32');
+assert.equal(bundle.run(`validatePayments(8000,-1,[{method:'cash',amount:8000}],0).length`),1);
+// A customer refund after a sale is a cash outflow and makes all sold items available again.
+bundle.run(`operation('o0','refund')`);
+bundle.chooseMany(bundleIds);
+bundle.node('[name=reason]').value='Клиент отказался';
+bundle.payment(7000,0);
+bundle.node('[name=opAmount]').value='7000';
+bundle.node('#confirmOp').onclick();
+assert.equal(bundle.node('#operationError').textContent,'');
+assert.equal(bundle.run(`S.tx[0].kind`),'refund');
+assert.equal(bundle.run(`S.tx[0].amount`),-7000);
+assert.equal(bundle.run(`S.tx[0].direction`),'customer_refund');
+assert.equal(bundle.run(`order('o0').items.every(i=>i.state==='available')`),true);
+assert.equal(bundle.run(`order('o0').items.every(i=>!i.sale)`),true);
+assert.equal(bundle.run(`order('o0').status`),'active');
+console.log('PASS: bundle sale stores one total without item allocation; entered money text is preserved.');
+
+// Common expense does not require an item selection and is linked to the order only.
+const expense=app();
+expense.run(`S.tx=S.tx.filter(t=>t.order!=='o0');operation('o0','cost')`);
+assert.doesNotMatch(expense.c.window.modalBody,/Нет доступных товаров/);
+assert.doesNotMatch(expense.c.window.modalBody,/name="op_item"/);
+expense.node('[name=reason]').value='Мелкий расход по клиенту';
+expense.payment(100,0);
+expense.node('#confirmOp').onclick();
+assert.equal(expense.node('#operationError').textContent,'');
+assert.equal(expense.run(`S.tx[0].kind`),'cost');
+assert.equal(expense.run(`S.tx[0].amount`),-100);
+assert.equal(expense.run(`S.tx[0].item`),undefined);
+
+// Active commission orders can refund the original customer payout before a sale.
+const commissionRefund=app();
+commissionRefund.run(`operation('o1','refund')`);
+assert.match(commissionRefund.c.window.modalBody,/sale-item-grid/);
+assert.doesNotMatch(commissionRefund.c.window.modalBody,/name="reason"/);
+const commissionItem=commissionRefund.run(`order('o1').items[0].id`);
+commissionRefund.choose(commissionItem);
+commissionRefund.payment(28000,0);
+commissionRefund.node('#confirmOp').onclick();
+assert.equal(commissionRefund.node('#operationError').textContent,'');
+assert.equal(commissionRefund.run(`S.tx[0].kind`),'refund');
+assert.equal(commissionRefund.run(`S.tx[0].amount`),28000);
+assert.equal(commissionRefund.run(`order('o1').items[0].state`),'available');
+console.log('PASS: common order-level expense and refund before commission sale.');
+
+const consign=app();
+consign.run(`const o=order('o2'), i=o.items[0];
+  Object.assign(i,{price:100,commission:15,commissionType:'percent'});
+  addTx('Аванс клиенту за товар','consignAdvance',-100,[{method:'cash',amount:-100}],o.id,
+    {advanceLines:[{itemId:i.id,amount:100}],itemIds:[i.id],profit:0});
+  operation(o.id,'sell');`);
+consign.choose(consign.run('i.id'));
+consign.payment(1000,0);
+consign.node('#confirmOp').onclick();
+assert.equal(consign.run('o.status'),'active');
+assert.equal(consign.run('S.tx[0].profit'),150);
+assert.equal(consign.run('consignSettlement(o).due'),850);
+assert.equal(consign.run('consignSettlement(o).remaining'),750);
+assert.equal(consign.run('orderNetIncome(o)'),150);
+assert.match(consign.node('#overlay').innerHTML,/Доля клиента 850 ₽/);
+assert.match(consign.node('#overlay').innerHTML,/id="ownerPay"/);
+consign.run("operation('o2','ownerPay')");
+consign.payment(750.01,0);
+consign.node('#confirmOp').onclick();
+assert.match(consign.node('#operationError').textContent,/в пределах остатка/);
+consign.payment(50,0);
+consign.node('#confirmOp').onclick();
+assert.equal(consign.run('S.tx[0].kind'),'ownerPay');
+assert.equal(consign.run('S.tx[0].amount'),-50);
+assert.equal(consign.run('consignSettlement(o).remaining'),700);
+assert.equal(consign.run('o.status'),'active');
+assert.equal(consign.run('orderNetIncome(o)'),150);
+consign.run("operation('o2','ownerPay')");
+consign.payment(700,0);
+consign.node('#confirmOp').onclick();
+assert.equal(consign.run('o.status'),'closed');
+assert.equal(consign.run('orderNetIncome(o)'),150);
+assert.doesNotMatch(consign.node('#overlay').innerHTML,/id="ownerPay"/);
+consign.run("operation('o2','refund')");
+consign.payment(1000,0);
+consign.node('#confirmOp').onclick();
+assert.equal(consign.run('S.tx[0].profit'),-150);
+assert.equal(consign.run('consignSettlement(o).remaining'),-750);
+assert.equal(consign.run('o.status'),'active');
+assert.match(consign.node('#overlay').innerHTML,/К возврату от клиента/);
+consign.run("operation('o2','consignRecovery')");
+consign.payment(750,0);
+consign.node('#confirmOp').onclick();
+assert.equal(consign.run('consignSettlement(o).remaining'),0);
+consign.run("operation('o2','returnOwner')");
+consign.payment(99,0);
+consign.node('#confirmOp').onclick();
+assert.match(consign.node('#operationError').textContent,/с авансом к возврату/);
+assert.equal(consign.run('i.state'),'available');
+consign.payment(70,30);
+consign.node('#confirmOp').onclick();
+assert.equal(consign.run('S.tx[0].kind'),'consignAdvanceReturn');
+assert.equal(consign.run('S.tx[0].amount'),100);
+assert.equal(consign.run('S.tx[0].profit'),0);
+assert.equal(consign.run('o.status'),'closed');
+assert.equal(consign.run('orderNetIncome(o)'),0);
+
+const legacy=app();
+legacy.run(`const o=order('o2'),i=o.items[0];i.state='sold';o.status='closed';
+  addTx('Продажа товара','sell',1000,[],'o2',{itemIds:[i.id],profit:850,
+    consignLines:[{itemId:i.id,sale:1000,ownerDue:150,rate:15,percent:true}]});
+  addTx('Выплата клиенту за реализацию','ownerPay',-150,[],'o2');`);
+assert.equal(legacy.run('upgradeConsignmentSales()'),true);
+assert.equal(legacy.run('upgradeConsignmentSales()'),false);
+assert.equal(legacy.run("S.tx.find(t=>t.kind==='sell').profit"),150);
+assert.equal(legacy.run('S.tx[0].amount'),-150);
+assert.equal(legacy.run('consignSettlement(o).remaining'),700);
+assert.equal(legacy.run('o.status'),'active');
+assert.equal(legacy.run('orderNetIncome(o)'),150);
+const allocations=legacy.run(`consignSaleLines([
+  {id:'first',price:10,commission:15,commissionType:'percent'},
+  {id:'second',price:20,commission:3.25,commissionType:'fixed'}
+],1000.01)`);
+assert.deepEqual(Array.from(allocations,l=>[l.sale,l.storeFee,l.ownerDue]),[[333.34,50,283.34],[666.67,3.25,663.42]]);
+console.log('PASS: store commission, advance deduction and refund, settlement gates, legacy profit, and bundle rounding.');
+
+const differentTerms=app();
+differentTerms.run(`const o=order('o2');Object.assign(o.items[0],{price:500,commission:15});
+  o.items.push({...blankItem(),id:'different-fee-item',price:500,commission:100,commissionType:'percent'});
+  operation(o.id,'sell');`);
+differentTerms.chooseMany(differentTerms.run('o.items.map(i=>i.id)'));
+differentTerms.payment(1000,0);
+const txBeforeDifferent=differentTerms.run('S.tx.length');
+differentTerms.node('#confirmOp').onclick();
+assert.match(differentTerms.node('#operationError').textContent,/разные комиссии/);
+assert.equal(differentTerms.run('S.tx.length'),txBeforeDifferent);
+assert.equal(differentTerms.run("o.items.every(i=>i.state==='available')"),true);
+differentTerms.choose(differentTerms.run('o.items[0].id'));
+differentTerms.payment(500,0);
+differentTerms.node('#confirmOp').onclick();
+assert.equal(differentTerms.run('S.tx[0].profit'),75);
+assert.equal(differentTerms.run("o.items[1].state"),'available');
+const tiny=app();
+tiny.run(`const items=[
+  {id:'first',price:1,commission:15,commissionType:'percent'},
+  {id:'second',price:1,commission:'15.0',commissionType:'percent'}
+];`);
+assert.equal(tiny.run("consignSaleTermsError(items)"),'');
+assert.equal(tiny.run("sumMoney(consignSaleLines(items,.06).map(l=>l.storeFee))"),.01);
+assert.equal(tiny.run("sumMoney(consignSaleLines(items,.06).map(l=>l.ownerDue))"),.05);
+assert.equal(tiny.run("sumMoney(consignSaleLines(items.map(i=>({...i,commission:100})),.06).map(l=>l.storeFee))"),.06);
+assert.equal(tiny.run("sumMoney(consignSaleLines(items.map(i=>({...i,commission:0})),.06).map(l=>l.storeFee))"),0);
+assert.equal(tiny.run("sumMoney(consignSaleLines(items.map(i=>({...i,commissionType:'fixed',commission:3})),100).map(l=>l.storeFee))"),6);
+assert.match(tiny.run("consignSaleTermsError([items[0],{...items[1],commissionType:'fixed'}])"),/разные комиссии/);
+console.log('PASS: mixed terms block a new sale atomically; homogeneous percent rounds once for the total.');
+
+const handover=app();
+handover.run(`const pledge=order('o1'), first=pledge.items[0];
+  Object.assign(pledge,{start:new Date(Date.now()-2.5*86400000).toISOString(),tariff:1000});
+  Object.assign(first,{cost:1000,repaid:200});
+  pledge.items.push({...blankItem(),id:'second-pledge-item',cost:2000,branch:'b0'});
+  operation(pledge.id,'income');`);
+assert.match(handover.c.window.modalBody,/Зачесть в оплату начислений комиссии/);
+handover.node('[name=reason]').value='Взнос клиента';
+handover.node('#commissionPayment').checked=true;
+handover.payment(500,0);
+handover.node('#confirmOp').onclick();
+assert.equal(handover.run("S.tx[0].kind"),'charges');
+assert.equal(handover.run("fee(pledge)"),2500);
+handover.run("operation(pledge.id,'income')");
+handover.node('#commissionPayment').checked=false;
+handover.payment(100,0);
+handover.node('#confirmOp').onclick();
+assert.equal(handover.run("S.tx[0].kind"),'income');
+assert.equal(handover.run("fee(pledge)"),2500);
+handover.run("operation(pledge.id,'returnOwner')");
+assert.doesNotMatch(handover.c.window.modalBody,/name="principal"/);
+assert.match(handover.c.window.modalBody,/name="charges"[^>]*value="2500"[^>]*readonly/);
+handover.choose(handover.run('first.id'));
+handover.node('[name=charges]').value='0';
+handover.node('[name=remainingTariff]').value='1000';
+handover.payment(800,0);
+handover.node('#confirmOp').onclick();
+assert.match(handover.node('#operationError').textContent,/должна совпадать/);
+assert.equal(handover.node('[name=charges]').value,2500);
+assert.equal(handover.run("first.state"),'available');
+handover.payment(1000,2300);
+handover.node('#confirmOp').onclick();
+assert.equal(handover.run("S.tx[0].amount"),3300);
+assert.equal(handover.run("S.tx[0].principal"),800);
+assert.equal(handover.run("S.tx[0].profit"),2500);
+assert.equal(handover.run("S.tx[0].label"),'Погашение по комиссии');
+assert.equal(handover.run("fee(pledge)"),0);
+assert.equal(handover.run("pledge.status"),'active');
+assert.equal(handover.run("pledge.items[1].state"),'available');
+handover.run("operation(pledge.id,'returnOwner')");
+handover.choose('second-pledge-item');
+handover.payment(2000,0);
+handover.node('#confirmOp').onclick();
+assert.equal(handover.run("pledge.status"),'closed');
+assert.equal(handover.run("S.tx[0].profit"),0);
+handover.run(`const oldRepayment=addTx('Выдача клиенту','returnOwner',700,[],pledge.id,{principal:500,profit:200});
+  const otherReturn=addTx('Выдача клиенту','returnOwner',500,[],'o2');
+  renameCommissionRepayments();`);
+assert.equal(handover.run('oldRepayment.label'),'Погашение по комиссии');
+assert.equal(handover.run('oldRepayment.amount'),700);
+assert.equal(handover.run('otherReturn.label'),'Выдача клиенту');
+assert.equal(handover.run('renameCommissionRepayments()'),false);
+console.log('PASS: marked income reduces accrual, normal income is separate, and handover derives due, including split and partial payment.');

@@ -1,0 +1,14 @@
+/* Column guides remain visible so the resize targets are easy to find. */
+.resizable-table th .column-resizer::after {
+  background: #c9d6e8;
+  opacity: 0.95;
+}
+.resizable-table th:hover .column-resizer::after,
+.resizable-table th:focus-within .column-resizer::after,
+.resizable-table th .column-resizer:active::after {
+  background: var(--blue);
+  width: 2px;
+}
+.resizable-table th .column-resizer {
+  right: -5px;
+}

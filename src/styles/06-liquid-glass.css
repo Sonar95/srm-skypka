@@ -1,0 +1,45 @@
+/* iPhone-like liquid glass surfaces for cards, categories and summary blocks. */
+.card,
+.summary-strip,
+.item-block,
+.tablebox,
+.filters,
+.creation-comments,
+.paper {
+  border: 1px solid #d5e1ef;
+  border-top-color: #fff;
+  background: linear-gradient(135deg, #fffe 0%, #eef4fbd9 68%, #ffffffd4 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 #c7d7f050,
+    0 10px 26px #244d8412;
+  backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+.summary-strip {
+  border-radius: 16px;
+}
+.card,
+.item-block,
+.tablebox,
+.filters,
+.creation-comments,
+.paper {
+  border-radius: 14px;
+}
+.card:hover,
+.item-block:hover {
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 #c7d7f050,
+    0 13px 30px #244d8418;
+}
+.tablebox {
+  overflow: hidden;
+}
+.tablebox th {
+  background: #f8fbffd8;
+}
+.filters {
+  background: linear-gradient(135deg, #f7fbffeb, #eaf2fbd6);
+}

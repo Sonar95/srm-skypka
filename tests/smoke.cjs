@@ -1,0 +1,10 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert');
+const c={window:{CONTRACTS:[]},document:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},structuredClone,console,TextEncoder,Blob,Date,Intl,setTimeout(){},clearTimeout(){}};c.window.addEventListener=()=>{};vm.createContext(c);
+vm.runInContext(fs.readFileSync('dist/templates.js','utf8'),c);
+vm.runInContext(fs.readFileSync('dist/app.js','utf8').replace(/render\(\);persist\(\);\s*$/,''),c);
+assert.equal(vm.runInContext(`fee({start:'2026-10-01T10:00:00Z',closedAt:'2026-10-02T10:01:00Z',tariff:150})`,c),300);
+assert.equal(vm.runInContext(`fee({start:'2026-10-01T10:00:00Z',closedAt:'2026-10-02T10:01:00Z',tariff:100,tariffChanges:[{time:'2026-10-01T15:00:00Z',old:150,value:100}]})`,c),250);
+assert.equal(vm.runInContext(`balance('b0')`,c),864000);
+for(let p of ['cash','analytics','journal','templates','settings'])assert.ok(vm.runInContext(`ui.page='${p}';page()`,c).length>100);
+vm.runInContext(`downloadBlob=(b)=>{window.output=b};toast=()=>{};exportReport();`,c);
+c.window.output.arrayBuffer().then(b=>{assert.equal(Buffer.from(b).readUInt32LE(0),0x04034b50);console.log('PASS: daily rounding, prospective tariff change, cash balance, views, XLSX archive.');});

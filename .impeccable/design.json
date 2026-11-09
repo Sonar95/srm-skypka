@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-27T17:37:22.833870+00:00",
+  "title": "Design System: Скупка CRM",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary",
+        "tonalRamp": [
+          "oklch(15.00% 0.2093 263.87)",
+          "oklch(26.43% 0.2093 263.87)",
+          "oklch(37.86% 0.2093 263.87)",
+          "oklch(49.29% 0.2093 263.87)",
+          "oklch(60.71% 0.2093 263.87)",
+          "oklch(72.14% 0.2093 263.87)",
+          "oklch(83.57% 0.2093 263.87)",
+          "oklch(95.00% 0.2093 263.87)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Primary Hover",
+        "tonalRamp": [
+          "oklch(15.00% 0.2017 263.54)",
+          "oklch(26.43% 0.2017 263.54)",
+          "oklch(37.86% 0.2017 263.54)",
+          "oklch(49.29% 0.2017 263.54)",
+          "oklch(60.71% 0.2017 263.54)",
+          "oklch(72.14% 0.2017 263.54)",
+          "oklch(83.57% 0.2017 263.54)",
+          "oklch(95.00% 0.2017 263.54)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "oklch(15.00% 0.0057 264.53)",
+          "oklch(26.43% 0.0057 264.53)",
+          "oklch(37.86% 0.0057 264.53)",
+          "oklch(49.29% 0.0057 264.53)",
+          "oklch(60.71% 0.0057 264.53)",
+          "oklch(72.14% 0.0057 264.53)",
+          "oklch(83.57% 0.0057 264.53)",
+          "oklch(95.00% 0.0057 264.53)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95.00% 0.0000 89.88)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.0415 260.27)",
+          "oklch(26.43% 0.0415 260.27)",
+          "oklch(37.86% 0.0415 260.27)",
+          "oklch(49.29% 0.0415 260.27)",
+          "oklch(60.71% 0.0415 260.27)",
+          "oklch(72.14% 0.0415 260.27)",
+          "oklch(83.57% 0.0415 260.27)",
+          "oklch(95.00% 0.0415 260.27)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15.00% 0.0379 260.93)",
+          "oklch(26.43% 0.0379 260.93)",
+          "oklch(37.86% 0.0379 260.93)",
+          "oklch(49.29% 0.0379 260.93)",
+          "oklch(60.71% 0.0379 260.93)",
+          "oklch(72.14% 0.0379 260.93)",
+          "oklch(83.57% 0.0379 260.93)",
+          "oklch(95.00% 0.0379 260.93)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15.00% 0.0092 258.34)",
+          "oklch(26.43% 0.0092 258.34)",
+          "oklch(37.86% 0.0092 258.34)",
+          "oklch(49.29% 0.0092 258.34)",
+          "oklch(60.71% 0.0092 258.34)",
+          "oklch(72.14% 0.0092 258.34)",
+          "oklch(83.57% 0.0092 258.34)",
+          "oklch(95.00% 0.0092 258.34)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "tonalRamp": [
+          "oklch(15.00% 0.0151 260.73)",
+          "oklch(26.43% 0.0151 260.73)",
+          "oklch(37.86% 0.0151 260.73)",
+          "oklch(49.29% 0.0151 260.73)",
+          "oklch(60.71% 0.0151 260.73)",
+          "oklch(72.14% 0.0151 260.73)",
+          "oklch(83.57% 0.0151 260.73)",
+          "oklch(95.00% 0.0151 260.73)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selected",
+        "tonalRamp": [
+          "oklch(15.00% 0.0182 269.09)",
+          "oklch(26.43% 0.0182 269.09)",
+          "oklch(37.86% 0.0182 269.09)",
+          "oklch(49.29% 0.0182 269.09)",
+          "oklch(60.71% 0.0182 269.09)",
+          "oklch(72.14% 0.0182 269.09)",
+          "oklch(83.57% 0.0182 269.09)",
+          "oklch(95.00% 0.0182 269.09)"
+        ]
+      },
+      "positive": {
+        "role": "semantic",
+        "displayName": "Positive",
+        "tonalRamp": [
+          "oklch(15.00% 0.1053 162.71)",
+          "oklch(26.43% 0.1053 162.71)",
+          "oklch(37.86% 0.1053 162.71)",
+          "oklch(49.29% 0.1053 162.71)",
+          "oklch(60.71% 0.1053 162.71)",
+          "oklch(72.14% 0.1053 162.71)",
+          "oklch(83.57% 0.1053 162.71)",
+          "oklch(95.00% 0.1053 162.71)"
+        ]
+      },
+      "negative": {
+        "role": "semantic",
+        "displayName": "Negative",
+        "tonalRamp": [
+          "oklch(15.00% 0.1648 23.90)",
+          "oklch(26.43% 0.1648 23.90)",
+          "oklch(37.86% 0.1648 23.90)",
+          "oklch(49.29% 0.1648 23.90)",
+          "oklch(60.71% 0.1648 23.90)",
+          "oklch(72.14% 0.1648 23.90)",
+          "oklch(83.57% 0.1648 23.90)",
+          "oklch(95.00% 0.1648 23.90)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus",
+        "tonalRamp": [
+          "oklch(15.00% 0.1003 267.75)",
+          "oklch(26.43% 0.1003 267.75)",
+          "oklch(37.86% 0.1003 267.75)",
+          "oklch(49.29% 0.1003 267.75)",
+          "oklch(60.71% 0.1003 267.75)",
+          "oklch(72.14% 0.1003 267.75)",
+          "oklch(83.57% 0.1003 267.75)",
+          "oklch(95.00% 0.1003 267.75)"
+        ]
+      },
+      "tag-blue-ink": {
+        "role": "semantic",
+        "displayName": "Tag Blue Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.1682 264.62)",
+          "oklch(26.43% 0.1682 264.62)",
+          "oklch(37.86% 0.1682 264.62)",
+          "oklch(49.29% 0.1682 264.62)",
+          "oklch(60.71% 0.1682 264.62)",
+          "oklch(72.14% 0.1682 264.62)",
+          "oklch(83.57% 0.1682 264.62)",
+          "oklch(95.00% 0.1682 264.62)"
+        ]
+      },
+      "tag-green-bg": {
+        "role": "semantic",
+        "displayName": "Tag Green Bg",
+        "tonalRamp": [
+          "oklch(15.00% 0.0165 162.75)",
+          "oklch(26.43% 0.0165 162.75)",
+          "oklch(37.86% 0.0165 162.75)",
+          "oklch(49.29% 0.0165 162.75)",
+          "oklch(60.71% 0.0165 162.75)",
+          "oklch(72.14% 0.0165 162.75)",
+          "oklch(83.57% 0.0165 162.75)",
+          "oklch(95.00% 0.0165 162.75)"
+        ]
+      },
+      "tag-green-ink": {
+        "role": "semantic",
+        "displayName": "Tag Green Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.1008 158.56)",
+          "oklch(26.43% 0.1008 158.56)",
+          "oklch(37.86% 0.1008 158.56)",
+          "oklch(49.29% 0.1008 158.56)",
+          "oklch(60.71% 0.1008 158.56)",
+          "oklch(72.14% 0.1008 158.56)",
+          "oklch(83.57% 0.1008 158.56)",
+          "oklch(95.00% 0.1008 158.56)"
+        ]
+      },
+      "tag-amber-bg": {
+        "role": "semantic",
+        "displayName": "Tag Amber Bg",
+        "tonalRamp": [
+          "oklch(15.00% 0.0265 80.25)",
+          "oklch(26.43% 0.0265 80.25)",
+          "oklch(37.86% 0.0265 80.25)",
+          "oklch(49.29% 0.0265 80.25)",
+          "oklch(60.71% 0.0265 80.25)",
+          "oklch(72.14% 0.0265 80.25)",
+          "oklch(83.57% 0.0265 80.25)",
+          "oklch(95.00% 0.0265 80.25)"
+        ]
+      },
+      "tag-amber-ink": {
+        "role": "semantic",
+        "displayName": "Tag Amber Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.1043 70.30)",
+          "oklch(26.43% 0.1043 70.30)",
+          "oklch(37.86% 0.1043 70.30)",
+          "oklch(49.29% 0.1043 70.30)",
+          "oklch(60.71% 0.1043 70.30)",
+          "oklch(72.14% 0.1043 70.30)",
+          "oklch(83.57% 0.1043 70.30)",
+          "oklch(95.00% 0.1043 70.30)"
+        ]
+      },
+      "tag-purple-bg": {
+        "role": "semantic",
+        "displayName": "Tag Purple Bg",
+        "tonalRamp": [
+          "oklch(15.00% 0.0202 295.19)",
+          "oklch(26.43% 0.0202 295.19)",
+          "oklch(37.86% 0.0202 295.19)",
+          "oklch(49.29% 0.0202 295.19)",
+          "oklch(60.71% 0.0202 295.19)",
+          "oklch(72.14% 0.0202 295.19)",
+          "oklch(83.57% 0.0202 295.19)",
+          "oklch(95.00% 0.0202 295.19)"
+        ]
+      },
+      "tag-purple-ink": {
+        "role": "semantic",
+        "displayName": "Tag Purple Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.1346 298.70)",
+          "oklch(26.43% 0.1346 298.70)",
+          "oklch(37.86% 0.1346 298.70)",
+          "oklch(49.29% 0.1346 298.70)",
+          "oklch(60.71% 0.1346 298.70)",
+          "oklch(72.14% 0.1346 298.70)",
+          "oklch(83.57% 0.1346 298.70)",
+          "oklch(95.00% 0.1346 298.70)"
+        ]
+      },
+      "tag-gray-bg": {
+        "role": "semantic",
+        "displayName": "Tag Gray Bg",
+        "tonalRamp": [
+          "oklch(15.00% 0.0058 264.53)",
+          "oklch(26.43% 0.0058 264.53)",
+          "oklch(37.86% 0.0058 264.53)",
+          "oklch(49.29% 0.0058 264.53)",
+          "oklch(60.71% 0.0058 264.53)",
+          "oklch(72.14% 0.0058 264.53)",
+          "oklch(83.57% 0.0058 264.53)",
+          "oklch(95.00% 0.0058 264.53)"
+        ]
+      },
+      "tag-gray-ink": {
+        "role": "semantic",
+        "displayName": "Tag Gray Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.0374 262.55)",
+          "oklch(26.43% 0.0374 262.55)",
+          "oklch(37.86% 0.0374 262.55)",
+          "oklch(49.29% 0.0374 262.55)",
+          "oklch(60.71% 0.0374 262.55)",
+          "oklch(72.14% 0.0374 262.55)",
+          "oklch(83.57% 0.0374 262.55)",
+          "oklch(95.00% 0.0374 262.55)"
+        ]
+      },
+      "tag-red-bg": {
+        "role": "semantic",
+        "displayName": "Tag Red Bg",
+        "tonalRamp": [
+          "oklch(15.00% 0.0163 22.08)",
+          "oklch(26.43% 0.0163 22.08)",
+          "oklch(37.86% 0.0163 22.08)",
+          "oklch(49.29% 0.0163 22.08)",
+          "oklch(60.71% 0.0163 22.08)",
+          "oklch(72.14% 0.0163 22.08)",
+          "oklch(83.57% 0.0163 22.08)",
+          "oklch(95.00% 0.0163 22.08)"
+        ]
+      },
+      "tag-red-ink": {
+        "role": "semantic",
+        "displayName": "Tag Red Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.1492 24.68)",
+          "oklch(26.43% 0.1492 24.68)",
+          "oklch(37.86% 0.1492 24.68)",
+          "oklch(49.29% 0.1492 24.68)",
+          "oklch(60.71% 0.1492 24.68)",
+          "oklch(72.14% 0.1492 24.68)",
+          "oklch(83.57% 0.1492 24.68)",
+          "oklch(95.00% 0.1492 24.68)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page heading",
+        "purpose": "Compact operational page headings; inherited system type is not canonized as a display choice."
+      },
+      "body": {
+        "displayName": "Operational body",
+        "purpose": "Native sans stack for everyday data and forms."
+      },
+      "table": {
+        "displayName": "Table data",
+        "purpose": "Dense comparable records."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 16px 55px #15264b20",
+        "purpose": "Menus, search results, dialogs, toast and mobile drawer."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dialog-enter",
+        "value": "enter .2s ease-out",
+        "purpose": "TranslateY from 8px to 0; disabled by reduced-motion rule."
+      },
+      {
+        "name": "drawer",
+        "value": "transform .2s",
+        "purpose": "Mobile sidebar movement; source reduced-motion rule does not disable this transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1200px"
+      },
+      {
+        "name": "mobile",
+        "value": "800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Создать заказ",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Compact primary action.",
+      "html": "<button class=\"ds-button-primary\">Создать заказ</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border-radius:8px;border:1px solid #dfe5ee;font-size:13px;font-weight:550;line-height:20px;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--blue,#3168ed);color:#fff;border-color:var(--blue,#3168ed)}.ds-button-primary:hover{background:#2459d7}.ds-button-primary:focus-visible{outline:3px solid var(--focus,#9db7fa);outline-offset:2px}.ds-button-primary:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "Экспорт",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Compact secondary action.",
+      "html": "<button class=\"ds-button-secondary\">Экспорт</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border-radius:8px;border:1px solid #dfe5ee;font-size:13px;font-weight:550;line-height:20px;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:#fff;color:var(--ink,#182438);border-color:#dfe5ee}.ds-button-secondary:hover{background:#f4f7fc}.ds-button-secondary:focus-visible{outline:3px solid var(--focus,#9db7fa);outline-offset:2px}.ds-button-secondary:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "Отменить операцию",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Compact danger action.",
+      "html": "<button class=\"ds-button-danger\">Отменить операцию</button>",
+      "css": ".ds-button-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border-radius:8px;border:1px solid #dfe5ee;font-size:13px;font-weight:550;line-height:20px;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:#fff7f7;color:var(--red,#c74646);border-color:#f3dcdc}.ds-button-danger:hover{background:#fff7f7}.ds-button-danger:focus-visible{outline:3px solid var(--focus,#9db7fa);outline-offset:2px}.ds-button-danger:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labeled operational field.",
+      "html": "<label class=\"ds-label\">Телефон клиента<input class=\"ds-input\" placeholder=\"+7 (___) ___-__-__\"></label>",
+      "css": ".ds-label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#4e5d74;font-weight:550;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;}.ds-input{border:1px solid #dbe1eb;background:#fff;border-radius:7px;min-height:39px;padding:9px 11px;color:var(--ink,#182438);font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}.ds-input::placeholder{color:var(--muted,#637086)}.ds-input:focus-visible{outline:3px solid var(--focus,#9db7fa);outline-offset:2px}"
+    },
+    {
+      "name": "Selected navigation",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "Current sidebar destination.",
+      "html": "<button class=\"ds-nav\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"><path d=\"M5 4h14v16H5z M9 8h6 M9 12h6 M9 16h4\"/></svg>Заказы</button>",
+      "css": ".ds-nav{display:flex;gap:12px;align-items:center;padding:12px 13px;border:0;border-radius:8px;background:#edf2ff;color:var(--blue,#3168ed);font-size:14px;font-weight:550;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;}.ds-nav svg{width:19px;height:19px}.ds-nav:hover{background:#f6f8fc}.ds-nav:focus-visible{outline:3px solid var(--focus,#9db7fa);outline-offset:2px}"
+    },
+    {
+      "name": "Blue tag",
+      "kind": "chip",
+      "refersTo": "tag-blue",
+      "description": "Compact informational state.",
+      "html": "<span class=\"ds-tag\"><span class=\"ds-dot\"></span>Согласовано</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:5px;font-size:11px;line-height:19px;font-weight:550;white-space:nowrap;background:#edf2ff;color:#315ac1;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;}.ds-dot{width:6px;height:6px;border-radius:50%;background:currentColor}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat bordered information surface.",
+      "html": "<section class=\"ds-card\"><strong>Баланс филиала</strong><p>864 000 ₽</p></section>",
+      "css": ".ds-card{background:#fff;border:1px solid var(--line,#e6eaf0);border-radius:10px;padding:22px;color:var(--ink,#182438);font-size:14px;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;}.ds-card p{font-size:28px;font-weight:650;letter-spacing:-.6px;margin:8px 0;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Operational table",
+      "kind": "custom",
+      "refersTo": "table-container",
+      "description": "Dense records with an internal scroller.",
+      "html": "<div class=\"ds-tablebox\"><table class=\"ds-table\"><thead><tr><th>Заказ</th><th>Товар</th><th>Сумма</th></tr></thead><tbody><tr><td><button class=\"ds-order\">#1048</button></td><td>Apple iPhone 14 Pro</td><td class=\"ds-num\">32 000 ₽</td></tr></tbody></table></div>",
+      "css": ".ds-tablebox{background:#fff;border:1px solid var(--line,#e6eaf0);border-radius:10px;overflow:auto}.ds-table{border-collapse:collapse;width:100%;text-align:left;color:var(--ink,#182438);font-size:12px;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;}.ds-table th{background:#fafbfd;color:var(--muted,#637086);font-size:10px;letter-spacing:.04em;font-weight:600;text-transform:uppercase;padding:14px 16px;border-bottom:1px solid var(--line,#e6eaf0)}.ds-table td{padding:17px 16px}.ds-table tbody tr:hover{background:#f8faff}.ds-order{border:0;background:none;color:var(--blue,#3168ed);font-size:12px;font-weight:600;cursor:pointer}.ds-order:focus-visible{outline:3px solid var(--focus,#9db7fa);outline-offset:2px}.ds-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}"
+    },
+    {
+      "name": "History rail",
+      "kind": "custom",
+      "refersTo": "history-rail",
+      "description": "Actor, action and time beside the record.",
+      "html": "<aside class=\"ds-history\"><h3>История заказа</h3><div class=\"ds-event\"><strong>Александр</strong><p>Добавлен комментарий</p><small>26 окт., 10:20</small></div><textarea class=\"ds-comment\" aria-label=\"Комментарий\" placeholder=\"Комментарий по заказу…\"></textarea></aside>",
+      "css": ".ds-history{background:#f8faff;border-left:1px solid var(--line,#e6eaf0);padding:22px 18px;color:var(--ink,#182438);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;}.ds-history h3{font-size:14px;margin:0 0 22px}.ds-event{position:relative;font-size:11px;border-left:1px solid #dce4f0;padding:0 0 20px 16px;margin-left:4px}.ds-event:before{content:\"\";position:absolute;left:-4px;top:5px;width:7px;height:7px;border-radius:50%;background:#9fb6e3}.ds-event p{margin:5px 0;color:#526079}.ds-event small{font-size:10px;color:var(--muted,#637086)}.ds-comment{border:1px solid #dbe1eb;border-radius:7px;background:#fff;min-height:65px;padding:9px 11px;font-size:12px;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;}.ds-comment::placeholder{color:var(--muted,#637086)}.ds-comment:focus-visible{outline:3px solid var(--focus,#9db7fa);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Light operating workspace",
+    "overview": "The light operating workspace keeps everyday branch work in a calm, dense, readable frame. White surfaces sit on a pale blue-gray canvas; blue marks actions, links and the current place. The supplied reference informs the workspace character, while the implementation retains its own compact tables and original component treatment.\n\nRows open a detailed workspace without removing the list context. Comments and history sit beside the record on wide screens and follow it on narrow screens. Photography belongs to real item records, not decorative page backgrounds.",
+    "keyCharacteristics": [
+      "White operational surfaces on a pale blue-gray canvas.",
+      "Compact tables, quiet dividers and tabular monetary values.",
+      "Blue actions and selection, with labeled semantic status colors.",
+      "Right-side record context that stacks on small screens."
+    ],
+    "rules": [
+      {
+        "name": "The Action Blue Rule",
+        "body": "Use blue for actions, linked records and selected navigation; keep ordinary data surfaces neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ledger Rule",
+        "body": "Use tabular numerals and consistent right alignment when amounts are compared.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Workspace Rule",
+        "body": "Keep resting tables and cards flat; reserve soft shadows for transient overlays and the mobile drawer.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve Russian labels and the operational density of the existing workspace.",
+      "Do use labeled status chips so color is accompanied by text.",
+      "Do retain visible keyboard focus and reduce animation for reduced-motion preferences.",
+      "Do preserve horizontal table access on narrow screens and stack form fields."
+    ],
+    "donts": [
+      "Don't introduce promotional hero compositions into operational screens.",
+      "Don't apply overlay shadows to every card or table.",
+      "Don't infer financial state solely from a customizable informational tag."
+    ]
+  }
+}

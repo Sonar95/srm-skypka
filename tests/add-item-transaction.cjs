@@ -1,0 +1,13 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const root={innerHTML:'',childNodes:[],querySelectorAll(){return []},replaceChildren(){}};
+const c={window:{CONTRACTS:[],addEventListener(){}},document:{addEventListener(){},querySelector(s){return s==='#overlay'?root:null},querySelectorAll(){return []}},localStorage:{getItem(){return null},setItem(){}},structuredClone,console,TextEncoder,Blob,Date,Intl,setTimeout(){},clearTimeout(){},confirm(){return true}};
+vm.createContext(c);vm.runInContext(fs.readFileSync('dist/app.js','utf8').replace(/render\(\);\s*persist\(\);\s*$/,''),c);const run=code=>vm.runInContext(code,c);
+run('render=()=>{};openOrder=()=>{};toast=()=>{}');
+const before=run('S.tx.length');
+run("(()=>{const o=structuredClone(order('o0'));o.items.push({...blankItem(),id:'new-item',name:'Добавленный товар',cost:1234,branch:o.branch,purchasePending:true});o.addedPayment={parts:[{method:'card'}]};commitOrder(o,false)})()");
+assert.equal(run('S.tx.length'),before+1);
+assert.equal(run('S.tx[0].kind'),'purchase');
+assert.equal(run('S.tx[0].amount'),-1234);
+assert.equal(run("S.tx[0].parts[0].method"),'card');
+assert.equal(run("S.orders.find(o=>o.id==='o0').items.at(-1).purchasePending"),undefined);
+console.log('PASS: adding a buy item creates a purchase transaction with the selected payment method.');

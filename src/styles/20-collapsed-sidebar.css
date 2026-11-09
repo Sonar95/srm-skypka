@@ -1,0 +1,178 @@
+/* Collapsible ChatGPT-like sidebar and compact account controls. */
+.sidebar-toggle {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #72829a;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out,
+    border-color 160ms ease-out,
+    transform 160ms ease-out;
+}
+.sidebar-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.sidebar-toggle:hover {
+  color: var(--blue);
+  background: #ffffffb8;
+  border-color: #dbe5f3;
+  transform: translateY(-1px);
+}
+.sidebar-toggle:focus-visible {
+  color: var(--blue);
+  background: #fff;
+  border-color: #9db7fa;
+}
+.glass-account {
+  min-width: 0;
+  margin: 12px 0 0;
+  padding: 8px 6px;
+  gap: 7px;
+  border-radius: 12px;
+  width: calc(100% - 10px);
+  margin-left: 5px;
+  margin-right: 5px;
+}
+.glass-account .avatar {
+  width: 32px;
+  height: 32px;
+}
+.account-copy {
+  min-width: 0;
+}
+.account-action {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  margin-left: auto;
+  padding: 0;
+  border-radius: 8px;
+  background: #ffffff98;
+  box-shadow: none;
+}
+.account-action svg {
+  width: 15px;
+  height: 15px;
+}
+@media (min-width: 801px) {
+  .sidebar,
+  .main {
+    transition:
+      width 320ms cubic-bezier(0.2, 0.75, 0.24, 1),
+      margin-left 320ms cubic-bezier(0.2, 0.75, 0.24, 1);
+  }
+  .sidebar.collapsed {
+    width: 74px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .main.sidebar-collapsed {
+    margin-left: 74px;
+  }
+  .sidebar.collapsed .brand {
+    position: relative;
+    justify-content: center;
+    gap: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .sidebar.collapsed .brand-name,
+  .sidebar.collapsed .nav-label,
+  .sidebar.collapsed .counter,
+  .sidebar.collapsed .service-label {
+    display: none;
+  }
+  .sidebar.collapsed .sidebar-toggle {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+    border-radius: 8px;
+    background: #fff;
+    border-color: #dbe5f3;
+    box-shadow: 0 4px 10px #244d8412;
+  }
+  .sidebar.collapsed .sidebar-toggle svg {
+    width: 15px;
+    height: 15px;
+  }
+  .sidebar.collapsed .navbutton {
+    justify-content: center;
+    gap: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .sidebar.collapsed .navbutton svg {
+    width: 20px;
+    height: 20px;
+  }
+  .sidebar.collapsed .subnav {
+    display: none;
+  }
+  .sidebar.collapsed .workspace-services {
+    gap: 3px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .sidebar.collapsed .service-link {
+    min-width: 0;
+  }
+  .sidebar.collapsed .service-symbol {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  .sidebar.collapsed .service-symbol svg {
+    width: 17px;
+    height: 17px;
+  }
+  .sidebar.collapsed .glass-account {
+    position: relative;
+    justify-content: center;
+    padding: 7px 4px;
+    border-radius: 10px;
+  }
+  .sidebar.collapsed .account-copy {
+    display: none;
+  }
+  .sidebar.collapsed .account-action {
+    position: absolute;
+    top: -7px;
+    right: -6px;
+    width: 22px;
+    height: 22px;
+    flex-basis: 22px;
+    border-radius: 7px;
+    background: #fff;
+    border-color: #dbe5f3;
+  }
+  .sidebar.collapsed .account-action svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-toggle,
+  .sidebar,
+  .main,
+  .account-action {
+    transition: none;
+  }
+}
+
+@media (min-width: 801px) {
+  .sidebar.collapsed .glass-account {
+    width: calc(100% - 2px);
+    margin-left: 1px;
+    margin-right: 1px;
+  }
+}

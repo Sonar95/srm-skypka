@@ -1,0 +1,60 @@
+/* Current-state cues and glass client summary. */
+.mini-items-grid .mini-item:is(.is-written, .is-returned, .is-sold) {
+  border-color: #efcaca;
+  background: linear-gradient(
+    135deg,
+    #fffafaee 0%,
+    #fcebecdd 68%,
+    #fffdfdd8 100%
+  );
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 #edcaca80,
+    0 8px 20px #a53b3b18;
+}
+.mini-items-grid
+  .mini-item:is(.is-written, .is-returned, .is-sold)
+  .deviceicon {
+  color: #b34e58;
+  background: #fde9ea;
+}
+.mini-items-grid .mini-item:is(.is-written, .is-returned, .is-sold) .link {
+  color: #a74750;
+}
+.client-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid #d5e1ef;
+  border-top-color: #fff;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #ffffffef 0%,
+    #eef4fbdc 68%,
+    #ffffffd8 100%
+  );
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 #c7d7f050,
+    0 9px 24px #244d8417;
+  backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+.client-hero-card h2 {
+  font-size: 18px;
+}
+.client-hero-card .avatar {
+  width: 42px;
+  height: 42px;
+}
+.transfer-log-list {
+  display: grid;
+  gap: 2px;
+}
+.transfer-log-row {
+  margin: 0;
+  padding: 13px 0;
+}

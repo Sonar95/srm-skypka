@@ -1,0 +1,25 @@
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+
+const app=fs.readFileSync('dist/app.js','utf8');
+const css=fs.readFileSync('dist/style.css','utf8');
+const compactCss=css.replace(/\s+/g,'');
+const required=['AI_EMOTION_ORDER','Батюшка','aiModels','aiEvents','renderAiDock','aiModelPage','apiKeyMasked','secretRef','Проверить подключение','aiModelSelect'];
+for(const token of required)assert.ok(app.includes(token),`missing ${token}`);
+for(const token of ['.ai-dock','.ai-chat','.ai-emotion-grid','.ai-events-list','.ai-mascot-btn'])assert.ok(compactCss.includes(token),`missing css ${token}`);
+assert.match(app,/AI_EMOTION_ORDER=\['happy','laugh','angry','bored','love','pray','panic','cry','surprise','thinking','sleep','speaking'\]/);
+assert.match(app,/id:'orderClosed',[\s\S]*emotion:'pray'/);
+assert.match(app,/key==='aiModels'\?aiModelPage\(\)/);
+assert.doesNotMatch(app,/localStorage\.(?:setItem|getItem)\([^)]*apiKey/i);
+assert.match(app,/saved\.apiKey=key/);
+assert.match(app,/saved\?\.apiKey/);
+assert.doesNotMatch(app,/aiEmotionIcon/);
+assert.match(app,/chatPreviousEmotion/);
+assert.doesNotMatch(app,/eventTimer=setTimeout\(\(\)=>.*aiSetMood\('happy'/);
+assert.match(compactCss,/ai-mascot-btn\{width:124px;height:132px/);
+assert.match(compactCss,/ai-dock\.chat-open[^}]*opacity:1/);
+assert.match(compactCss,/ai-chat\{[^}]*background:#fff/);
+assert.match(app,/aiHideBtn/);
+assert.match(app,/aiToggleHidden/);
+assert.match(compactCss,/ai-dock\.ai-hidden/);
+console.log('PASS: AI assistant data model, 12 states, Батюшка event, model settings and safe key handling are present.');

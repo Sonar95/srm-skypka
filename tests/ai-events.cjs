@@ -1,0 +1,24 @@
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const app=fs.readFileSync('dist/app.js','utf8');
+const css=fs.readFileSync('dist/style.css','utf8');
+
+for(const token of ['AI_ACTIONS','AI_EVENT_ACTION_DEFAULTS','aiNormalizeEvents','aiNotifyAction','orderOpened','operation_completed','required_error','addAiPhrase','data-ai-phrase','data-ai-remove-phrase']) assert.ok(app.includes(token),`missing ${token}`);
+assert.match(app,/const AI_ACTIONS=\[\['order_opened','Открытие карточки заказа'\]/);
+assert.match(app,/const AI_EVENT_ACTION_DEFAULTS=\{[\s\S]*orderOpened:'order_opened'/);
+assert.match(app,/for\(const preset of AI_EVENT_DEFAULTS\)if\(!S\.aiEvents\.some/);
+assert.match(app,/phrases\.length>=50/);
+assert.match(app,/Math\.random\(\)\*phrases\.length/);
+assert.match(app,/Пауза между срабатываниями, с/);
+assert.match(app,/Выберите действие CRM\. При каждом срабатывании одна фраза выбирается случайно/);
+assert.match(app,/selectField\('Действие','action',AI_ACTIONS,current\.action,true\)/);
+assert.match(app,/aiNotifyAction\('order_opened','Заказ #'/);
+assert.match(app,/aiNotifyAction\('order_closed','Заказ #'/);
+assert.match(app,/aiNotifyAction\('operation_completed'/);
+assert.match(app,/operation_cancelled/);
+assert.match(app,/aiNotifyAction\('operation_error'/);
+assert.match(app,/aiNotifyAction\('processing'/);
+assert.match(app,/aiNotifyAction\('return_to_crm'/);
+assert.match(css,/\.ai-phrase-rows/);
+assert.match(css,/\.ai-phrase-row/);
+console.log('PASS: event actions, 50-phrase random rotation, cooldown controls, and CRM trigger wiring are present.');

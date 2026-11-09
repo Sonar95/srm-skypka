@@ -1,0 +1,19 @@
+/* Settings lists and template actions. */
+.template-list-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 4px;
+}
+.template-list-row .templatebtn {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.template-list-row .template-delete {
+  align-self: center;
+  flex: 0 0 auto;
+}
+.template-list-row .template-delete:hover {
+  background: #fff0f1;
+  color: var(--red);
+}

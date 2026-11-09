@@ -1,0 +1,29 @@
+/* Keep required marks beside labels, including custom required fields. */
+.field-label {
+  display: block;
+  line-height: 1.5;
+}
+.field-label .required {
+  display: inline;
+  white-space: nowrap;
+}
+.action-confirm {
+  z-index: 80;
+}
+.action-confirm .modal {
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  width: 520px;
+  margin: 16px;
+  border-radius: 14px;
+}
+.action-confirm .modalbody {
+  overflow: auto;
+}
+.deleted-order-row {
+  width: 100%;
+  text-align: left;
+}
+.deleted-order-row small {
+  display: block;
+}
