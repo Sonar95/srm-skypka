@@ -359,6 +359,7 @@ label.checkbox {
 }
 .main {
   margin-left: 224px;
+  min-width: 0;
 }
 .topbar {
   height: 77px;
@@ -435,6 +436,8 @@ label.checkbox {
 .content {
   padding: 31px 34px 24px;
   max-width: 1900px;
+  min-width: 0;
+  overflow-x: hidden;
   margin: auto;
 }
 .pagehead {
@@ -2274,6 +2277,10 @@ td small {
   pointer-events: none;
 }
 
+.order-notes-readonly h3 { margin: 0 0 12px; }
+.order-color-summary { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; }
+.order-color-swatch { display: inline-block; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 6px; }
+
 /* Amounts are entered manually; browser spinner controls are hidden everywhere. */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
@@ -2283,6 +2290,10 @@ input[type="number"]::-webkit-outer-spin-button {
 input[type="number"] {
   appearance: textfield;
   appearance: textfield;
+}
+.quantity-input {
+  max-width: 220px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Wide financial tables stay inside a real horizontal scroll area on small screens. */
@@ -2313,14 +2324,32 @@ input[type="number"] {
 }
 .resizable-table .device {
   min-width: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  gap: 7px;
 }
 .resizable-table .deviceicon {
-  flex: 0 0 35px;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 32px;
 }
 .resizable-table .device > div:last-child {
   min-width: 0;
-  flex: 1 1 75px;
+  flex: 1 1 0;
+}
+.resizable-table tbody td {
+  padding-block: 10px;
+  line-height: 1.35;
+}
+.resizable-table [data-cell-col="item"] strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.resizable-table [data-cell-col="item"] small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .resizable-table tbody tr.clickable {
   transition: background 160ms ease, box-shadow 160ms ease;
@@ -2419,10 +2448,18 @@ input[type="number"] {
     0 10px 24px #244d8420;
   transform: translateY(-1px);
 }
-.sale-item-card input {
+.sale-item-card > input[type="checkbox"] {
   grid-row: 1 / span 3;
   width: 17px;
   min-height: 17px;
+}
+.sale-item-card input[type="number"] {
+  width: 74px;
+  min-height: 28px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 .sale-item-name {
   min-width: 0;
@@ -2441,6 +2478,23 @@ input[type="number"] {
 .sale-item-card small {
   grid-column: 2;
   font-size: 10px;
+}
+.sale-item-quantity-summary {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sale-item-quantity {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.sale-item-quantity input {
+  flex: 0 0 auto;
 }
 .sale-price-note {
   margin-top: 10px;
@@ -2494,6 +2548,16 @@ input[type="number"] {
 }
 .mini-items-grid .mini-item .photos {
   grid-column: 1 / -1;
+}
+.item-quantity-meta,
+.item-total-meta {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.unit-price-suffix {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 550;
 }
 .photo-attachment {
   cursor: default;
@@ -3616,6 +3680,23 @@ input[type="number"] {
   margin: 0;
   padding: 13px 0;
 }
+.transfer-source-locked {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid #d5e1ef;
+  border-radius: 10px;
+  background: #f6f9fd;
+}
+.transfer-source-locked strong {
+  color: #1d2a3d;
+  font-size: 13px;
+}
+.transfer-source-locked small {
+  color: #6c7b8f;
+}
 
 /* Order detail glass summary, compact upload controls, statuses, and pagination. */
 .client-summary-glass {
@@ -4478,10 +4559,16 @@ input[type="number"] {
 }
 .analytics-chart {
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 .analytics-chart-plot {
   display: flex;
   align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   min-height: 245px;
   padding: 8px 4px 28px;
   border-bottom: 1px solid var(--line);
@@ -4492,7 +4579,7 @@ input[type="number"] {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  min-width: 18px;
+  min-width: 0;
   gap: 7px;
 }
 .analytics-day-column > small {
@@ -4682,9 +4769,18 @@ input[type="number"] {
   }
   .analytics-chart-plot {
     min-height: 230px;
+    padding-right: 0;
+    padding-left: 0;
   }
   .analytics-bars {
     height: 175px;
+    gap: 1px;
+  }
+  .analytics-bar {
+    width: min(7px, 32%);
+  }
+  .analytics-day-column > small {
+    font-size: 8px;
   }
   .analytics-summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5377,6 +5473,44 @@ input[type="number"] {
   max-width: 180px;
   font-size: 10px;
 }
+
+.employee-earnings {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0 8px;
+  min-width: 190px;
+  padding: 7px 11px;
+  border: 1px solid #dfe7f4;
+  border-radius: 10px;
+  background: #ffffffc7;
+  box-shadow: 0 5px 16px #244d8410;
+  line-height: 1.15;
+}
+.employee-earnings-label {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.employee-earnings strong {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--green);
+  font-size: 17px;
+  line-height: 1;
+}
+.employee-earnings small {
+  grid-column: 1;
+  max-width: 240px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .schedule-grid {
   grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
   gap: 18px;
@@ -5405,10 +5539,23 @@ input[type="number"] {
   .shift-summary small {
     max-width: 140px;
   }
+  .employee-earnings {
+    min-width: 150px;
+  }
+  .employee-earnings small {
+    max-width: 165px;
+  }
 }
 @media (max-width: 800px) {
   .shift-summary {
     display: none;
+  }
+  .employee-earnings {
+    min-width: 145px;
+    max-width: 170px;
+  }
+  .employee-earnings small {
+    max-width: 105px;
   }
   .schedule-grid {
     grid-template-columns: 1fr;
@@ -5657,7 +5804,7 @@ sup {
 }
 .cash-flow-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   margin-bottom: 18px;
 }
@@ -5704,6 +5851,9 @@ sup {
   grid-template-columns: repeat(14, minmax(24px, 1fr));
   align-items: end;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   min-height: 164px;
   padding: 10px 4px 0;
   border-bottom: 1px solid #dbe4f0;
@@ -5907,7 +6057,21 @@ sup {
     display: none;
   }
   .cash-flow-chart {
-    gap: 4px;
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 2px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+  .cash-flow-bars {
+    gap: 1px;
+  }
+  .cash-flow-bars i {
+    width: min(7px, 30%);
+  }
+  .cash-flow-day small {
+    font-size: 8px;
+    transform: rotate(-35deg);
+    transform-origin: center top;
   }
 }
 @media (max-width: 560px) {
@@ -6121,6 +6285,30 @@ sup {
 .salary-runs-card {
   padding: 18px;
 }
+.salary-runs-list {
+  display: block;
+}
+.salary-run-row {
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, auto) auto;
+  align-items: center;
+  gap: 12px;
+}
+.salary-run-row:last-child {
+  border-bottom: 0;
+}
+.salary-run-row small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.salary-run-amount {
+  text-align: right;
+}
 .employee-directory-list {
   display: grid;
 }
@@ -6213,8 +6401,45 @@ sup {
   border-radius: 12px;
   background: #fbfdff;
 }
+.salary-condition-history {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfdff;
+}
+.salary-condition-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.salary-condition-row {
+  display: grid;
+  grid-template-columns: 110px minmax(120px, 1fr) minmax(0, 2fr);
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 10px;
+}
+.salary-condition-row span,
+.salary-condition-row small {
+  color: var(--muted);
+}
 .progressive-scale-editor {
   margin-top: 14px;
+}
+.progressive-settings {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.progressive-settings:disabled {
+  opacity: 0.6;
 }
 .progressive-tier-list {
   display: grid;
@@ -6294,8 +6519,19 @@ sup {
   .salary-runs-card {
     padding: 14px;
   }
+  .salary-run-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .salary-run-row .btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
   .progressive-tier-row {
     grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) 30px;
+  }
+  .salary-condition-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -6315,6 +6551,46 @@ sup {
   .employee-directory-actions,
   .settings-nav {
     display: none;
+  }
+}
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+}
+.auth-card {
+  width: min(460px, 100%);
+  padding: 32px;
+  border: 1px solid #dfe7f4;
+  box-shadow: 0 18px 48px #244d8414;
+}
+.auth-card h1 {
+  margin: 0;
+}
+.auth-subtitle {
+  margin: 7px 0 24px;
+  color: var(--muted);
+}
+.auth-submit {
+  width: 100%;
+  justify-content: center;
+}
+.auth-note {
+  display: block;
+  margin-top: 18px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+@media (max-width: 560px) {
+  .auth-shell {
+    padding: 14px;
+  }
+  .auth-card {
+    padding: 28px 18px 22px;
+    border-radius: 18px;
   }
 }
 
@@ -6396,6 +6672,9 @@ sup {
   font-weight: 700;
   white-space: nowrap;
 }
+.document-item-quantity {
+  font-variant-numeric: tabular-nums;
+}
 .document-item-card input:checked + .document-item-card-body {
   border-color: #8eaff4;
   box-shadow: 0 7px 18px #3168ed18, inset 0 1px 0 #fff;
@@ -6418,6 +6697,57 @@ sup {
     grid-template-columns: 1fr;
   }
 }
+/* Document typography is independent of CRM cards and data tables. Inline
+   template styles keep precedence in the editor, preview and printed copy. */
+.paper:is(.template-editor-canvas, .template-preview, .print-document) {
+  color: #000;
+  background: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: normal;
+  white-space: normal;
+  backdrop-filter: none;
+}
+.paper:is(.template-editor-canvas, .template-preview, .print-document) :is(p, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  letter-spacing: normal;
+  line-height: inherit;
+}
+.paper:is(.template-editor-canvas, .template-preview, .print-document) table {
+  max-width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font: inherit;
+}
+.paper:is(.template-editor-canvas, .template-preview, .print-document) :is(td, th) {
+  min-width: 0;
+  padding: 1px 2px;
+  border: 1px solid #000;
+  vertical-align: top;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+.paper:is(.template-editor-canvas, .template-preview, .print-document) td strong {
+  font-weight: bold;
+}
+.paper:is(.template-editor-canvas, .template-preview, .print-document) img {
+  max-width: 100%;
+  height: auto;
+}
+.paper:is(.template-editor-canvas, .template-preview, .print-document) pre {
+  white-space: pre-wrap;
+}
+.paper:is(.template-preview, .print-document) {
+  width: 210mm;
+  max-width: 100%;
+  padding: 10mm;
+  margin-inline: auto;
+  border-radius: 0;
+}
 @media print {
   body.printing #aiDock,
   body.printing #toast,
@@ -6436,24 +6766,117 @@ sup {
     max-height: none;
     overflow: visible;
     border: 0;
+    border-radius: 0;
     box-shadow: none;
+    backdrop-filter: none;
+    animation: none;
+    transform: none;
     background: #fff;
     padding: 0;
   }
   body.printing .print-document {
     min-height: 0;
+    width: auto;
+    max-width: none;
     margin: 0;
     padding: 0;
     color: #000;
-    font-size: 11pt;
-    line-height: 1.35;
+    font-size: 12px;
+    line-height: normal;
+    white-space: normal;
+    border: 0;
+    box-shadow: none;
   }
   body.printing .print-document table {
+    break-inside: auto;
+  }
+  body.printing .print-document tr {
     break-inside: avoid;
   }
   @page {
     size: a4;
-    margin: 15mm;
+    margin: 10mm;
+  }
+}
+
+/* Match native editing sizes to the pixel labels, including undo/redo. */
+/* stylelint-disable selector-no-deprecated -- Native editing uses font tags; saved documents use spans with explicit pixel sizes. */
+.template-editor-canvas font[size="1"] {
+  font-size: 8px;
+}
+
+.template-editor-canvas font[size="2"] {
+  font-size: 10px;
+}
+
+.template-editor-canvas font[size="3"] {
+  font-size: 12px;
+}
+
+.template-editor-canvas font[size="4"] {
+  font-size: 16px;
+}
+
+.template-editor-canvas font[size="5"] {
+  font-size: 18px;
+}
+
+.template-editor-canvas font[size="6"] {
+  font-size: 20px;
+}
+
+.template-editor-canvas font[size="7"] {
+  font-size: 24px;
+}
+/* stylelint-enable selector-no-deprecated */
+
+.template-tool.active,
+.template-tool[aria-pressed="true"] {
+  color: #1748bd;
+  background: #e6eeff;
+  border-color: #8eaff4;
+}
+
+.template-tool svg {
+  width: 18px;
+  height: 18px;
+}
+
+#templateSourceButton {
+  width: auto;
+  padding-inline: 9px;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.template-source-label {
+  font-weight: 600;
+}
+
+.template-source-editor {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 50vh;
+  margin-top: 12px;
+  padding: 14px;
+  resize: vertical;
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  tab-size: 2;
+}
+
+.template-variable-btn small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+@media (max-width: 560px) {
+  .template-source-editor {
+    min-height: 55vh;
+    font-size: 16px;
   }
 }
 
@@ -6482,7 +6905,10 @@ sup {
 }
 .analytics-help-wrap .help-tip-text {
   top: 27px;
-  left: 0;
+  right: 0;
+  left: auto;
+  max-width: min(320px, calc(100vw - 40px));
+  box-sizing: border-box;
 }
 .analytics-help-wrap:hover .help-tip-text,
 .analytics-help-wrap:focus-within .help-tip-text {
@@ -6593,6 +7019,7 @@ sup {
     flex-direction: column;
   }
   .rules-search {
+    flex: 0 0 auto;
     max-width: none;
   }
   .rules-grid {
