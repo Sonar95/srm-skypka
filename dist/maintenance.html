@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Очистка заказов и кассы · Скупка CRM</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #f4f6fb; color: #1e293b; font: 16px/1.55 system-ui, sans-serif; }
+    main { width: min(100%, 760px); margin: 0 auto; padding: 28px 16px; }
+    a { color: #245ad2; text-underline-offset: 3px; }
+    h1 { font-size: clamp(24px, 5vw, 32px); line-height: 1.2; margin: 20px 0 12px; }
+    h2 { font-size: 20px; margin-top: 0; }
+    p { margin: 10px 0; }
+    .card { background: #fff; border: 1px solid #dce2ec; border-radius: 20px; padding: clamp(16px, 4vw, 28px); margin-top: 20px; }
+    .muted { color: #526176; }
+    dl { margin: 16px 0; }
+    dl div { display: flex; gap: 12px; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #e8ecf2; }
+    dt { min-width: 0; overflow-wrap: anywhere; }
+    dd { margin: 0; font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    button { min-height: 44px; max-width: 100%; padding: 10px 16px; font: inherit; font-weight: 600; border: 1px solid #c9d2df; border-radius: 12px; color: inherit; background: #fff; cursor: pointer; overflow-wrap: anywhere; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #245ad2; outline-offset: 3px; }
+    .danger { background: #b42335; color: #fff; border-color: #b42335; }
+    .notice { border-radius: 12px; padding: 16px; background: #edf4ff; overflow-wrap: anywhere; }
+    .error { background: #fff0f0; color: #902537; }
+    #confirmation { border: 2px solid #b42335; }
+    @media (max-width: 420px) { .actions button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./">← Вернуться в CRM</a>
+    <h1>Очистить заказы и кассу</h1>
+    <p class="muted">Подготовка к тестированию во всех филиалах. Действие выполняется только после нажатия кнопки подтверждения.</p>
+    <section class="card">
+      <h2>Что будет очищено</h2>
+      <dl id="summary" hidden>
+        <div><dt>Заказы, включая закрытые, и их товары</dt><dd id="count-orders">—</dd></div>
+        <div><dt>Карточки в разделе «Удалённые»</dt><dd id="count-deletedOrders">—</dd></div>
+        <div><dt>Денежные операции</dt><dd id="count-tx">—</dd></div>
+        <div><dt>Перемещения товаров и денег</dt><dd id="count-transfers">—</dd></div>
+      </dl>
+      <p>Баланс наличных, карты и каждого расчётного счёта станет <strong>0 ₽</strong>.</p>
+      <p>Сохранятся названия и настройки счетов, клиенты, шаблоны договоров, сотрудники, филиалы, журнал и остальные настройки. Нумерация новых заказов продолжится.</p>
+      <p class="muted">Перед очисткой сохраняется отдельная копия удаляемых записей в этом браузере. Если сохранить копию не получится, очистка не начнётся. Демонстрационные данные не загружаются.</p>
+      <p id="empty" class="notice" hidden>Заказы и касса уже пусты.</p>
+      <div class="actions">
+        <button id="clear" class="danger" disabled>Очистить заказы и кассу</button>
+        <button id="refresh">Обновить сведения</button>
+      </div>
+    </section>
+    <section id="confirmation" class="card" aria-labelledby="confirmation-title" hidden>
+      <h2 id="confirmation-title">Очистить во всех филиалах?</h2>
+      <p>Заказы с товарами и сформированными документами, удалённые карточки, денежные операции и перемещения будут убраны. Сами шаблоны документов и счета останутся.</p>
+      <p>Перед подтверждением закройте другие вкладки CRM, чтобы они не сохранили старые данные поверх новых.</p>
+      <div class="actions">
+        <button id="cancel">Отмена</button>
+        <button id="confirm" class="danger">Подтвердить очистку</button>
+      </div>
+    </section>
+    <p id="result" class="notice" role="status" aria-live="polite" hidden></p>
+    <div class="actions">
+      <button id="restore" hidden>Отменить последнюю очистку</button>
+      <button id="download" hidden>Скачать копию до очистки</button>
+    </div>
+    <p class="muted">Отмена доступна, пока не появились новые заказы или операции. Изменения счетов и шаблонов при отмене сохранятся.</p>
+    <noscript><p class="notice error">Для работы страницы нужен JavaScript. Данные не изменены.</p></noscript>
+  </main>
+  <script src="maintenance.js?v=2"></script>
+</body>
+</html>
