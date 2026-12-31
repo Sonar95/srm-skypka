@@ -1,2 +1,26 @@
 node_modules/
 *.log
+
+# Файлы сервера и закрытые данные CRM
+/.env
+/.env.*
+/public_html/cgi-bin/
+/public_html/.user.ini
+/crm-private/config.php
+/crm-private/config.*.php
+!/crm-private/config.example.php
+/crm-private/login-limits/
+/crm-private/openai-secrets/
+/crm-private/save-journal/
+/crm-private/task-attachments/
+/crm-private/mirka-system-prompt.txt*
+/crm-private/prompt-*
+/crm-private/*.json
+/crm-private/*.mp4
+/crm-private/*.key
+/crm-private/*.lock
+/crm-private/*.stage
+/crm-private/*.bak
+*.sql
+*.sql.gz
+.DS_Store

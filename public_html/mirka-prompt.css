@@ -1,0 +1,43 @@
+.mirka-prompt {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line,#dbe4f3);
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+}
+.mirka-prompt-title, .mirka-prompt-actions, .mirka-prompt-feedback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.mirka-prompt-title {justify-content: space-between}
+.mirka-prompt-title label {display:inline;color:inherit;font:inherit}
+.mirka-prompt-title [data-count] {font-size:12px; font-variant-numeric:tabular-nums}
+.mirka-prompt p, .mirka-prompt h2 {margin:0}
+.mirka-prompt p {font-size:13px;line-height:1.55}
+.mirka-prompt textarea {
+  width: 100%; min-width: 0; min-height: 215px; height: 258px;
+  padding: 12px 14px; border: 1px solid #d5e0f0; border-radius: 10px;
+  background: #ffffffef; color: var(--ink,#182438); font: inherit;
+  font-size: 14px; line-height: 1.55; resize: vertical;
+}
+.mirka-prompt textarea:focus {border-color:var(--blue,#3168ed);outline:3px solid #3168ed1c}
+.mirka-prompt-feedback {font-size:12px;min-height:18px;color:#226344}
+.mirka-prompt-feedback .prompt-error {color:#ac2839}
+.mirka-prompt-feedback [data-reload] {color:#2456bf;font-size:12px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.mirka-prompt-feedback [data-reload][hidden]{display:none}
+.mirka-prompt-actions .btn {white-space:normal;max-width:100%}
+@media (max-width:520px) {
+  .mirka-prompt-actions .btn {width:100%}
+  .mirka-prompt textarea {font-size:16px}
+}
+/* Не перекрываем ввод и действия персонажем во время редактирования. */
+@media(min-width:1111px) {
+  body[data-page="mirka"]:has(.mirka-prompt:focus-within) .ai-dock:not(.ai-hidden,.chat-open) {right:20px}
+}
+@media(max-width:1110px) {
+  body:not([data-page="mirka"]):has(.mirka-prompt:focus-within) .ai-dock:not(.ai-hidden,.chat-open),
+  body[data-page="mirka"]:has(.mirka-prompt:focus-within) .ai-dock:not(.ai-hidden,.chat-open) .ai-speech {visibility:hidden}
+}
